@@ -1,0 +1,32 @@
+Implementation notes recorded before the first nested evaluation
+
+Authoritative methodology: protocol-v1.docx (copy of the user-approved revised (2) document).
+Executable choices: config.json. No reduced or quick grid is used for final evaluation.
+
+KBinsDiscretizer details fixed for reproducibility:
+strategy=quantile; encode=ordinal; subsample=None;
+quantile_method=averaged_inverted_cdf. Numerical imputation precedes binning.
+Categorical missing values use the most frequent training category, as specified
+in the protocol. This differs from the earlier exploratory Missing-token approach.
+
+Class-probability order is explicitly checked and aligned to High, Low, Moderate
+before ROC-AUC, log loss, saved predictions and application output.
+
+Candidate ordering is sklearn ParameterGrid ordering, retained by candidate ID.
+The 0.001 tolerance is absolute. Preference rules precede candidate ID.
+Every candidate's three inner folds are attempted; no convergence warning or
+non-finite score is eligible. Quantile-edge merges are recorded but do not alone
+invalidate a candidate. Any selected refit failure stops the run.
+
+The original CSV and split-assignment hashes are in manifest.json. A tracked
+split snapshot is included for reproducibility because the original lives under
+ignored exploratory outputs. The original file is not modified or regenerated.
+Ordered development IDs and all fold positions are saved before model evaluation.
+
+Run status, per-candidate diagnostics and partial outer metrics are saved even if
+an experiment stops. Existing nested_v1 results are never silently overwritten.
+Changes after protocol-v1 require a documented amendment rather than silently
+moving the tag. No dataset source, license or instructor approval is invented.
+
+The Git freeze is locally attributed to Codex if no user Git identity exists;
+this does not identify either student or create a remote submission repository.

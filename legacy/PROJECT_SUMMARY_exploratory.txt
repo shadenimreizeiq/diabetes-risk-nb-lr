@@ -1,0 +1,89 @@
+Comparing Naive Bayes and Logistic Regression for Synthetic Diabetes Risk Classification
+
+Dataset
+diabetes_risk.csv contains 15,000 synthetic records, 17 candidate predictors after
+excluding patient_id, and three target classes: Low (60%), Moderate (25%) and High
+(15%). These are generated risk categories, not observed future patient outcomes.
+The exact Kaggle URL, author and license still need to be verified.
+
+Methods and rationale
+Naive Bayes is a simple probabilistic classifier based on Bayes' theorem and
+conditional feature independence. This experiment uses CategoricalNB: continuous
+predictors are converted to quantile bins learned inside each training fold.
+The bin count and smoothing parameter alpha are tuned. This avoids applying a
+Gaussian assumption to one-hot categorical indicators, but binning loses some
+numerical precision and correlated predictors can violate independence.
+
+Logistic Regression learns class probabilities jointly from the predictors and
+does not require conditional feature independence. It is a useful, interpretable
+comparison with Naive Bayes. Numeric predictors are standardized and categorical
+predictors are one-hot encoded inside each training fold. Regularization strength
+C and class_weight are tuned. Its basic decision boundaries are linear in the
+transformed feature space; interactions are not added in this analysis.
+
+Evaluation and fairness
+Both methods use identical original feature panels, training records and five
+stratified cross-validation folds. Their preprocessing differs appropriately.
+The primary criterion is macro-average one-vs-rest ROC-AUC from predict_proba,
+giving equal weight to Low-vs-rest, Moderate-vs-rest and High-vs-rest AUCs.
+Final reporting should include individual class ROC curves and AUCs, alongside
+accuracy and confusion matrices as secondary measures. AUC is not accuracy.
+
+Feature analysis completed
+Analysis uses only the 12,000 records marked train in the original saved split.
+The other 3,000 records were excluded from this feature analysis.
+The candidate five-feature panel was informed by the supplied synthetic generator:
+age, bmi, family_history_diabetes, fasting_blood_sugar, hba1c_level.
+
+Best five-fold mean macro OvR ROC-AUC for each panel:
+Panel                         Naive Bayes    Logistic Regression
+All 17 predictors             0.9069         0.9182
+Generator-informed 5          0.9113         0.9192
+Five minus fasting sugar      0.8985         0.9046
+Five minus HbA1c              0.9034         0.9093
+Non-lab 4                     0.6901         0.7006
+
+Non-lab 4 consists of age, BMI, family history and physical activity. It represents
+a different input-availability scenario, not the primary lab-inclusive task.
+
+The five-feature panel is the recommended compact candidate among those tested.
+Its improvement over all features is small; no significance claim is made.
+Fasting blood sugar and HbA1c have the highest individual mutual information with
+the synthetic labels. BMI and waist circumference have Spearman correlation 0.9293;
+fasting blood sugar and HbA1c have correlation 0.8951. Removing either lab measure
+reduced the observed CV AUC for both models, so correlation alone does not justify
+dropping one. The five-feature panel has no missing values in the training split.
+
+Other predictors are not proven useless; they were unnecessary for this compact
+panel to achieve comparable or slightly higher CV scores on this synthetic data.
+patient_id is always excluded, and diabetes_risk is only the target.
+
+Limitations of selection
+The displayed scores are the best results after tuning and panel comparison on
+the same CV folds. They can be optimistic and are not unbiased final test scores.
+The old test split was previously evaluated for the earlier tree-model experiment.
+Do not describe it as a never-used test set for the entire project. For a stronger
+final comparison, use nested CV for the complete selection procedure or a genuinely
+new independent evaluation dataset, and avoid changing models based on test results.
+This analysis creates no final test ROC curves or deployable fitted classifiers.
+
+Local training and future use
+The dataset is small enough for CPU training on a local computer; PyCharm and an
+isolated Python environment provide the required tools. Colab is optional unless
+the instructor requires it. After the final evaluation protocol is completed,
+refit the selected pipeline on the designated training data and save preprocessing
+and classifier together with joblib. A script or application can load that pipeline
+and return class probabilities and labels for new records with the same schema.
+The result is an academic demonstration; clinical use requires real-world and
+clinical validation. ROC-AUC measures ranking, not probability calibration.
+
+Reproducibility
+Run: python -m src.analyze_features
+Detailed tables and plots: outputs/feature_analysis/
+The existing main.py training entry point still contains the earlier tree-model
+experiment. The new analysis is independent and does not replace that experiment.
+
+Method references
+https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html
+https://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.CategoricalNB.html
+https://scikit-learn.org/stable/common_pitfalls.html

@@ -1,0 +1,6 @@
+* text=auto
+protocol/** binary
+requirements-lock.txt binary
+*.csv binary
+*.docx binary
+*.png binary

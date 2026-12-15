@@ -1,0 +1,18 @@
+Current project: Categorical Naive Bayes vs multinomial Logistic Regression.
+
+Methodology: protocol/protocol-v1.docx and protocol/config.json.
+Main feature panel: age, bmi, family_history_diabetes, fasting_blood_sugar, hba1c_level.
+Primary metric: macro one-vs-rest ROC-AUC from predicted probabilities.
+Evaluation: shared nested stratified 5 outer x 3 inner CV on the preserved 12,000
+development records. The previously used 3,000 records are excluded from new fits
+and metrics. Binned LR and all-17 panels are secondary analyses.
+
+Read README.md for commands and limitations. Historical exploratory findings are
+in outputs/feature_analysis and legacy/PROJECT_SUMMARY_exploratory.txt. They are not
+the final nested-CV estimates. New results go to outputs/nested_v1, with the final
+human-readable report in reports/nested_evaluation.txt. Completion is indicated
+by outputs/nested_v1/status.json, not by the presence of partial output files.
+
+The dataset is synthetic. Kaggle URL/license/trending eligibility, class reservation
+and instructor confirmation remain open. No clinical or statistical-significance
+claim is supported. No remote repository or student identity is assumed.
