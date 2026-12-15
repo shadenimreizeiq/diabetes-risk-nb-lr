@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "frozen_commit": "b6905b4746508ca81aa7764808d2f3205e120d51",
+  "outer_evaluations": 30,
+  "oof_records_checked": 72000,
+  "searches": 32,
+  "inner_fits_checked": 1752,
+  "selected_refits_checked": 32,
+  "failed_inner_fits": 0,
+  "inner_convergence_warnings": 0,
+  "recorded_duplicate_edge_warnings": 2904,
+  "checks": [
+    "Frozen input hashes/runtime match",
+    "Original development order and membership",
+    "Every OOF record belongs to its saved outer validation fold",
+    "Recomputed per-fold AUC, accuracy and log loss match saved values",
+    "Probabilities finite and normalized; confusion totals correct",
+    "All tolerance-rule selections reproducible; both primary models and metadata saved"
+  ]
+}
