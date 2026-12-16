@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "runtime": "Google Colab CPU",
+  "notebook": "https://colab.research.google.com/drive/1jc6gHJ2R7dhRFJxkb7iaYJYxqh-StITx",
+  "notebook_sharing_changed": false,
+  "finished_utc": "2026-12-16T09:41:03.108819+00:00",
+  "elapsed_training_minutes_displayed": 6.49,
+  "commit": "b6905b4746508ca81aa7764808d2f3205e120d51",
+  "versions": {
+    "python": "3.13.14",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  },
+  "workflow_tests_passed": 11,
+  "outer_evaluations": 30,
+  "combinations": 6,
+  "oof_rows": 72000,
+  "source_sha256": "486045ab6920ab071e1f3588c790b3d49c5c8d1abeebf341fea4177050389210",
+  "source_sha256_verified_against_fresh_kaggle_version_1": true,
+  "all_six_mean_auc_match_local_absolute_tolerance": 1e-12,
+  "outer_auc_accuracy_log_loss_recomputed_from_oof": true,
+  "new_process_prediction_with_both_saved_models": "passed",
+  "primary_auc": {
+    "naive_bayes": 0.911296364549292,
+    "logistic_regression": 0.9191474706109295
+  },
+  "evidence": "Observed notebook output: status complete, CLOUD_AUDIT_PASSED and printed JSON audit; mirrored here without claiming the cloud ZIP was downloaded.",
+  "cloud_archive": "/content/diabetes-colab-results.zip",
+  "cloud_archive_bytes": 6381738,
+  "cloud_archive_sha256": "2ccb1d00b810aeaaf55060213d0f1a92f985676725a53275a1db04b7e5b1e4f8",
+  "cloud_archive_download_to_computer": "not confirmed; a direct data-link export was generated and checked, but the browser tool disconnected while saving it. No local archive with that checksum has been found.",
+  "training_flag_reset_to_false_after_verification": true,
+  "remaining_external_checks": ["Trending eligibility", "Instructor checklist/acceptance"],
+  "assignment_submitted": false,
+  "packaging_changes_pushed_to_git": false
+}

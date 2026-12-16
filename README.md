@@ -1,9 +1,38 @@
 # Synthetic Diabetes Risk: Naive Bayes and Logistic Regression
 
 Academic comparison of Categorical Naive Bayes and multinomial Logistic Regression.
+Start with **[REVIEWER_GUIDE.md](REVIEWER_GUIDE.md)** or **[the Arabic guide](HOW_TO_RUN_AR.md)**.
+
+[Open training notebook in Colab](https://colab.research.google.com/github/shadenimreizeiq/diabetes-risk-nb-lr/blob/master/notebooks/Diabetes_NB_LR_Colab.ipynb)
+| [Download ready reviewer ZIP](https://github.com/shadenimreizeiq/diabetes-risk-nb-lr/raw/refs/heads/master/dist/diabetes-risk-reviewer.zip)
+| [Full local evaluation diagnostics](https://github.com/shadenimreizeiq/diabetes-risk-nb-lr/raw/refs/heads/master/dist/diabetes-risk-local-results.zip)
+
+## Quick prediction without the dataset
+
+Install Python **3.13.14**, then:
+
+```text
+git clone https://github.com/shadenimreizeiq/diabetes-risk-nb-lr.git
+cd diabetes-risk-nb-lr
+python review.py setup
+.review-venv\Scripts\python.exe review.py predict
+```
+
+On Linux/macOS, use `.review-venv/bin/python` for the final command. On Windows,
+`RUN_PREDICTION.cmd` performs setup on first use and keeps the output visible.
+Both trained pipelines, their metadata and checksums are included in the repository.
+For full training, use Colab or `review.py reproduce` as described in the guide.
+The notebook downloads and verifies the exact Kaggle version-1 CSV. It does not
+publish or submit anything.
+
+## Evaluation and reproducibility
+
+The guide separates saved-model prediction from isolated training reproduction. The
+reviewer launcher does not change the frozen training implementation or its tag.
 The user-approved methodology is in `protocol/protocol-v1.docx`; executable choices
-are in `protocol/config.json`. Kaggle source/license/eligibility and the instructor
-checklist remain open. The labels are synthetic; this is not a clinical model.
+are in `protocol/config.json`. See `DATA_SOURCE_STATUS.md` for the newly inspected
+Kaggle page, displayed license and verified source hash; Trending eligibility
+and the instructor checklist remain open. The labels are synthetic; this is not a clinical model.
 
 ## Project layout
 
@@ -46,6 +75,7 @@ On a fresh checkout, restore that snapshot to the original path before checking:
 
 ```powershell
 New-Item -ItemType Directory -Force outputs/quick
+New-Item -ItemType Directory -Force reports
 Copy-Item protocol/split_assignments.csv outputs/quick/split_assignments.csv
 ```
 
@@ -105,7 +135,15 @@ specified fields; family history must match an allowed category. Unsupported inp
 are rejected and out-of-training-range numbers produce warnings. Predictions return
 the actual saved class order, probability estimates and the synthetic-data label.
 
-No remote Git repository has been assumed. Source, protocol, ordered split IDs and
-reports are suitable for local version control. Raw data and binary models remain
-ignored until dataset redistribution terms and course submission expectations are
-confirmed. Generated diagnostics are in outputs; preserve them alongside the report.
+The public source repository is https://github.com/shadenimreizeiq/diabetes-risk-nb-lr.
+The ready reviewer ZIP includes saved models, metadata, source, an offline frozen
+Git bundle and local/Colab verification reports. Only the two approved final
+synthetic-data models and their metadata/checksums are tracked; raw data and other
+generated artifacts remain ignored. The original protocol-v1 tag is unchanged.
+`dist/diabetes-risk-local-results.zip` is explicitly a backup of the original local
+evaluation, independently reproduced on Colab. It is not a downloaded Colab ZIP.
+Checksums are in `dist/SHA256SUMS.txt`. To rebuild the ready package from Git source:
+`python tools/build_package.py`. Add `--include-local-results` only when the complete
+original `outputs/nested_v1` directory is present.
+See DATA_SOURCE_STATUS.md for the unresolved dataset provenance and course checks.
+Generated diagnostics are in outputs; preserve them alongside the report.

@@ -1,4 +1,5 @@
 .venv/
+.review-venv/
 .idea/
 __pycache__/
 *.py[cod]
@@ -6,5 +7,12 @@ __pycache__/
 data/raw/*.csv
 models/*
 !models/.gitkeep
+!models/protocol-v1/
+models/protocol-v1/*
+!models/protocol-v1/naive_bayes.joblib
+!models/protocol-v1/logistic_regression.joblib
+!models/protocol-v1/naive_bayes_metadata.json
+!models/protocol-v1/logistic_regression_metadata.json
+!models/protocol-v1/artifact_manifest.json
 outputs/*
 !outputs/.gitkeep

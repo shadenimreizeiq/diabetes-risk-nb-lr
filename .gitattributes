@@ -4,3 +4,5 @@ requirements-lock.txt binary
 *.csv binary
 *.docx binary
 *.png binary
+*.joblib binary
+models/protocol-v1/** binary

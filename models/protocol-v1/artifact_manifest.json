@@ -1,0 +1,10 @@
+{
+  "frozen_commit": "b6905b4746508ca81aa7764808d2f3205e120d51",
+  "origin": "Original local final development refits; independently reproduced locally and on Colab",
+  "sha256": {
+    "naive_bayes.joblib": "216fd112cb421fa5accb31355ac7fe8230247cde092870b45f202bda984aafe1",
+    "logistic_regression.joblib": "d387b70ef98c1ed5ef1a96cfc7a9fa2bfb6bb886620442b2d9031e2e7677f150",
+    "naive_bayes_metadata.json": "86fa307453906573b968e0e3a50e821c9a92d065d86f56689f89037d5559e086",
+    "logistic_regression_metadata.json": "d280e66892f68ac2ee42b3c372ead0853dfcc27300393fce1a2ea0ae6ab9c340"
+  }
+}
