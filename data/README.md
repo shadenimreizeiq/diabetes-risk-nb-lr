@@ -1,8 +1,19 @@
 # Dataset
 
-Place `diabetes_risk.csv` in `raw/`. A copy from the local Downloads/archive.zip
-is included locally; the original archive is unchanged. Raw CSV files are ignored
-by Git until their original Kaggle source and redistribution license are verified.
+Source: https://www.kaggle.com/datasets/mansiaggarwal88/diabetes-risk-prediction
+Uploader: Mansi Aggarwal. Dataset version: 1. Displayed license: CC0 Public Domain.
+The page/license and a fresh source download were verified on 2026-12-16.
+The original local download date was not recorded; no earlier date is inferred.
+
+The Colab notebook downloads the version-1 CSV and verifies its SHA-256. For local
+training, place that exact `diabetes_risk.csv` in `raw/`. The original local copy
+came from Downloads/archive.zip. The raw CSV remains intentionally excluded from
+Git; prediction with the supplied saved models does not require it.
+
+Expected CSV SHA-256:
+`486045ab6920ab071e1f3588c790b3d49c5c8d1abeebf341fea4177050389210`.
+See ../DATA_SOURCE_STATUS.md for provenance evidence and ../PROJECT_STATUS.md for
+current verification/course status.
 
 15,000 synthetic rows; 17 predictors after excluding patient_id; target diabetes_risk
 has Low (9,000), Moderate (3,750), and High (2,250) labels. Missing values occur in
@@ -12,6 +23,6 @@ The archive includes a generator using age, BMI, family history, HbA1c, fasting
 blood sugar, interactions and random noise to create the labels. This is a study
 of simulated classification, not a validated clinical screening model.
 
-Before submission, add the exact Kaggle URL, author, license, dataset version and
-download date here, and confirm the instructor accepts synthetic data and that
-the dataset meets the assignment's trending-dataset requirement.
+Trending eligibility remains unverified. Class reservation is reported complete
+by the student. The instructor checklist from the frozen protocol remains
+unconfirmed; source/license verification is not proof of course eligibility.

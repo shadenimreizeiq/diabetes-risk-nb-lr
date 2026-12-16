@@ -36,5 +36,6 @@
   "training_flag_reset_to_false_after_verification": true,
   "remaining_external_checks": ["Trending eligibility", "Instructor checklist/acceptance"],
   "assignment_submitted": false,
-  "packaging_changes_pushed_to_git": false
+  "packaging_changes_pushed_to_git": false,
+  "publication_status_scope": "These flags describe cloud verification before the later approved GitHub publication; see ../PROJECT_STATUS.md for current status."
 }

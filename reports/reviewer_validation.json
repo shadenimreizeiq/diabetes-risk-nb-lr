@@ -41,5 +41,6 @@
   "notebook_code_cells": "Default training/data/prediction route executed in Colab; local upload remains an alternative",
   "external_requirements": "Kaggle source, displayed CC0 and fresh version-1 CSV hash verified. Trending and instructor acceptance remain unresolved.",
   "remote_publication_of_packaging_changes": false,
+  "publication_status_scope": "Publication/submission flags record the status at validation time before the later approved GitHub push; see ../PROJECT_STATUS.md for current status.",
   "assignment_submission": false
 }

@@ -13,6 +13,15 @@ the final nested-CV estimates. New results go to outputs/nested_v1, with the fin
 human-readable report in reports/nested_evaluation.txt. Completion is indicated
 by outputs/nested_v1/status.json, not by the presence of partial output files.
 
-The dataset is synthetic. Kaggle URL/license/trending eligibility, class reservation
-and instructor confirmation remain open. No clinical or statistical-significance
-claim is supported. No remote repository or student identity is assumed.
+Current status is maintained in PROJECT_STATUS.md.
+The synthetic dataset's Kaggle source (Mansi Aggarwal, version 1), displayed CC0
+license and exact CSV SHA-256 match were verified. Class reservation is reported
+complete by the student. Trending eligibility and the protocol's instructor
+checklist remain unconfirmed. No clinical or statistical-significance claim is made.
+
+The code, saved models, Colab notebook, checksums, reports and reviewer ZIP are
+published at https://github.com/shadenimreizeiq/diabetes-risk-nb-lr.
+Both clean local reproduction and a complete Colab run passed verification.
+The full local-results archive is available; it is not the unconfirmed Colab ZIP
+download. Use review.py or the notebook for the current supported run instructions.
+Repository publication does not submit the university assignment.

@@ -1,6 +1,7 @@
 # Reviewer quick start
 
 Two different tasks are supported: use the saved models, or reproduce training.
+See [PROJECT_STATUS.md](PROJECT_STATUS.md) for current verification and course status.
 The GitHub repository includes both saved models and verified checksums. Clone it
 or download `dist/diabetes-risk-reviewer.zip`.
 The reviewer ZIP contains source, saved pipelines and metadata, recorded results,

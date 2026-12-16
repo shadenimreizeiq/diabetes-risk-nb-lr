@@ -1,4 +1,9 @@
-Frozen evaluation execution receipt
+Historical execution receipt — original frozen evaluation
+
+This receipt records the original run before GitHub publication and later source
+verification. For current publication, source/license and course-check status,
+read ../PROJECT_STATUS.md. Later validation is in reviewer_validation.json and
+colab_verification.json. The original observations below are retained as history.
 
 Protocol source: protocol/protocol-v1.docx, copied from the user-approved revised (2) document.
 Local frozen source/config/manifest commit: b6905b4746508ca81aa7764808d2f3205e120d51.

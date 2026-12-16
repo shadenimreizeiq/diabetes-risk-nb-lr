@@ -38,7 +38,7 @@ Grid-boundary selections are boundary-limited; grids are not extended after seei
 Final refitted models have no separate new performance estimate.
 Academic demonstration on synthetic labels; no real-patient or clinical validity established.
 
-Open external items:
+External items at protocol freeze (historical; see ../PROJECT_STATUS.md for current status):
 Kaggle URL, author, license and trending eligibility
 Class reservation
 Instructor checklist in protocol-v1.docx

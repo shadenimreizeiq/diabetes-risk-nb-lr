@@ -2,6 +2,7 @@
 
 Academic comparison of Categorical Naive Bayes and multinomial Logistic Regression.
 Start with **[REVIEWER_GUIDE.md](REVIEWER_GUIDE.md)** or **[the Arabic guide](HOW_TO_RUN_AR.md)**.
+Verified facts and remaining course checks are listed in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**.
 
 [Open training notebook in Colab](https://colab.research.google.com/github/shadenimreizeiq/diabetes-risk-nb-lr/blob/master/notebooks/Diabetes_NB_LR_Colab.ipynb)
 | [Download ready reviewer ZIP](https://github.com/shadenimreizeiq/diabetes-risk-nb-lr/raw/refs/heads/master/dist/diabetes-risk-reviewer.zip)
@@ -30,9 +31,9 @@ publish or submit anything.
 The guide separates saved-model prediction from isolated training reproduction. The
 reviewer launcher does not change the frozen training implementation or its tag.
 The user-approved methodology is in `protocol/protocol-v1.docx`; executable choices
-are in `protocol/config.json`. See `DATA_SOURCE_STATUS.md` for the newly inspected
-Kaggle page, displayed license and verified source hash; Trending eligibility
-and the instructor checklist remain open. The labels are synthetic; this is not a clinical model.
+are in `protocol/config.json`. Kaggle source, displayed CC0 license and exact file
+hash are verified in `DATA_SOURCE_STATUS.md`. Trending eligibility and the protocol's
+instructor checklist remain unconfirmed. The labels are synthetic; this is not a clinical model.
 
 ## Project layout
 
@@ -46,7 +47,7 @@ src/predict.py                  validated inference with saved pipelines
 src/analyze_features.py         historical exploratory feature analysis
 protocol/                      approved document, config, manifest, IDs and folds
 tests/                         behavioral and toy end-to-end verification
-data/raw/diabetes_risk.csv      original local dataset, excluded from Git pending license
+data/raw/diabetes_risk.csv      original local dataset, intentionally excluded from Git
 outputs/quick/                 historical tree results and original split assignments
 outputs/feature_analysis/      historical exploratory NB/LR results
 outputs/nested_v1/             final protocol evaluation and detailed search diagnostics
@@ -57,44 +58,40 @@ legacy/                        archived earlier tree-model source and summary
 
 ## Environment and commands
 
-Python 3.13 is configured in `.venv`. Install from `requirements-lock.txt` to reproduce
-the frozen environment; `requirements.txt` lists direct dependencies. No GPU is needed.
+Use Python **3.13.14** and the pinned `requirements-lock.txt`. `review.py setup`
+creates `.review-venv` and installs the dependencies. `requirements.txt` is the broad
+direct-dependency list, not the exact reproduction lock. No GPU is needed.
 
 ```powershell
-.\.venv\Scripts\python.exe main.py
-.\.venv\Scripts\python.exe main.py --prepare
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe main.py --check
+python review.py setup
+.\.review-venv\Scripts\python.exe review.py check
+.\.review-venv\Scripts\python.exe review.py predict --input example_input.json
 ```
 
-`--prepare` computes hashes, ordered development IDs, all folds and installed versions;
-it does not fit models. Once prepared, it verifies existing artifacts instead of
-regenerating them. Preserve `outputs/quick/split_assignments.csv`. A byte-identical
-snapshot is tracked under `protocol/` so its original provenance is explicit.
-On a fresh checkout, restore that snapshot to the original path before checking:
+For full evaluation, supply the exact CSV and choose a new, nonexistent workspace:
 
 ```powershell
-New-Item -ItemType Directory -Force outputs/quick
-New-Item -ItemType Directory -Force reports
-Copy-Item protocol/split_assignments.csv outputs/quick/split_assignments.csv
+.\.review-venv\Scripts\python.exe review.py reproduce --data "C:\data\diabetes_risk.csv" --workspace "C:\experiments\new-diabetes-run" --run
 ```
 
-Also obtain the exact original CSV from its verified source and place it at the
-documented data path; the manifest checks its bytes. Hash-bearing tracked artifacts
-are marked binary in `.gitattributes` to preserve their bytes across Git checkouts.
+Omit `--run` to prepare and test without starting the full evaluation. The launcher
+checks out the original protocol tag separately, restores the saved split snapshot,
+creates required directories and verifies data/runtime before fitting. Existing
+workspaces and results are not overwritten. Colab performs the equivalent setup
+and can download the exact source CSV automatically.
 
-Before the first final run, commit the approved document, configuration, code and
-manifest and tag that commit `protocol-v1`. The training command refuses to start
-without that tag at HEAD, unchanged tracked files, matching inputs and versions.
-Do not move the tag to disguise later changes; document protocol amendments.
+`protocol-v1` already exists and stays on the original pre-run source commit.
+The low-level `main.py --train` guard requires that commit at HEAD and unchanged
+tracked inputs. Later results/documentation commits intentionally do not satisfy
+that guard; use the reviewer launcher or notebook instead of moving the tag.
 
 ```powershell
-.\.venv\Scripts\python.exe main.py --train
-.\.venv\Scripts\python.exe main.py --predict example_input.json
+.\.review-venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-PyCharm configurations: **Inspect Dataset**, **Verify Frozen Setup**, and
-**Frozen NB-LR Evaluation**. A run is complete only when
+The existing PyCharm **Frozen NB-LR Evaluation** configuration targets the low-level
+original-checkout command. For the current checkout, run `review.py predict` after
+setup or use the reproduction command above. A full run is complete only when
 `outputs/nested_v1/status.json` says `complete`. Existing results are not overwritten.
 
 ## Methodology
@@ -145,5 +142,7 @@ evaluation, independently reproduced on Colab. It is not a downloaded Colab ZIP.
 Checksums are in `dist/SHA256SUMS.txt`. To rebuild the ready package from Git source:
 `python tools/build_package.py`. Add `--include-local-results` only when the complete
 original `outputs/nested_v1` directory is present.
-See DATA_SOURCE_STATUS.md for the unresolved dataset provenance and course checks.
+See DATA_SOURCE_STATUS.md for verified provenance and PROJECT_STATUS.md for the
+remaining course checks. Historical open-item lists in frozen artifacts and original
+run receipts describe the information available at their creation time.
 Generated diagnostics are in outputs; preserve them alongside the report.
