@@ -1,7 +1,7 @@
 # Synthetic Diabetes Risk: Naive Bayes and Logistic Regression
 
 Academic comparison of Categorical Naive Bayes and multinomial Logistic Regression.
-Start with **[REVIEWER_GUIDE.md](REVIEWER_GUIDE.md)** or **[the Arabic guide](HOW_TO_RUN_AR.md)**.
+Start with **[REVIEWER_GUIDE.md](REVIEWER_GUIDE.md)** .
 Verified facts and remaining course checks are listed in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**.
 
 [Open training notebook in Colab](https://colab.research.google.com/github/shadenimreizeiq/diabetes-risk-nb-lr/blob/master/notebooks/Diabetes_NB_LR_Colab.ipynb)
